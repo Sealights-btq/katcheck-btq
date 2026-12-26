@@ -37,26 +37,26 @@ jobs:
 
       - name: Validate kubernetes-manifests
         id: kubernetes-manifests-validation
-        uses: kubevious/cli@4078afc3d898f09e74d0c68fb425ebfd12ab78d3 # v1.0.58
+        uses: step-security/kubevious-cli-action@5a2d566d391c49f6938df018724bdb47a287533c # v1.0.64
         with:
           manifests: kubernetes-manifests
           skip_rules: container-latest-image
 
       - name: Validate helm-chart
         id: helm-chart-validation
-        uses: kubevious/cli@4078afc3d898f09e74d0c68fb425ebfd12ab78d3 # v1.0.58
+        uses: step-security/kubevious-cli-action@5a2d566d391c49f6938df018724bdb47a287533c # v1.0.64
         with:
           manifests: helm-chart
 
       - name: Validate istio-manifests
         id: istio-manifests-validation
-        uses: kubevious/cli@4078afc3d898f09e74d0c68fb425ebfd12ab78d3 # v1.0.58
+        uses: step-security/kubevious-cli-action@5a2d566d391c49f6938df018724bdb47a287533c # v1.0.64
         with:
           manifests: istio-manifests https://github.com/istio/istio/raw/master/manifests/charts/base/crds/crd-all.gen.yaml
 
       - name: Validate kustomize
         id: kustomize-validation
-        uses: kubevious/cli@4078afc3d898f09e74d0c68fb425ebfd12ab78d3 # v1.0.58
+        uses: step-security/kubevious-cli-action@5a2d566d391c49f6938df018724bdb47a287533c # v1.0.64
         with:
           manifests: kustomize
           skip_rules: container-latest-image
